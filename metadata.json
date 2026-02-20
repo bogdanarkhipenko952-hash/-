@@ -1,0 +1,5 @@
+{
+  "name": "Lualaba Ai",
+  "description": "A powerful AI assistant with coding capabilities, image generation, real-time voice chat, and web search.",
+  "requestFramePermissions": ["microphone"]
+}

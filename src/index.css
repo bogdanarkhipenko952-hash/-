@@ -1,0 +1,141 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  body {
+    @apply bg-black text-[#f5f5f7] font-sans antialiased;
+    /* Prevent overscroll bounce on body but allow it on containers */
+    overflow: hidden;
+  }
+  
+  input, textarea {
+    @apply appearance-none bg-transparent outline-none ring-0;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+.glass {
+  @apply bg-white/10 backdrop-blur-2xl border border-white/10;
+  -webkit-backdrop-filter: blur(40px);
+}
+
+.glass-dark {
+  @apply bg-black/60 backdrop-blur-2xl border border-white/5;
+  -webkit-backdrop-filter: blur(40px);
+}
+
+.markdown-body {
+  @apply text-[15px] leading-relaxed tracking-tight;
+}
+
+.markdown-body p {
+  @apply mb-4 last:mb-0;
+}
+
+.markdown-body ul, .markdown-body ol {
+  @apply mb-4 ml-6 list-disc;
+}
+
+.markdown-body code {
+  @apply bg-white/10 px-1.5 py-0.5 rounded-md font-mono text-[13px];
+}
+
+.markdown-body pre {
+  @apply bg-black/40 p-4 rounded-2xl overflow-x-auto mb-4 border border-white/10 backdrop-blur-md;
+}
+
+.markdown-body pre code {
+  @apply bg-transparent p-0;
+}
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.liquid-glass {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.05));
+  backdrop-filter: blur(25px) saturate(200%);
+  -webkit-backdrop-filter: blur(25px) saturate(200%);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 
+    0 8px 32px 0 rgba(0, 0, 0, 0.37),
+    inset 0 0 10px rgba(255, 255, 255, 0.1);
+  position: relative;
+  overflow: hidden;
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.liquid-glass::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(255,255,255,0.15) 0%, transparent 60%);
+  animation: liquid-move 8s infinite ease-in-out;
+  pointer-events: none;
+}
+
+.liquid-glass:hover {
+  transform: scale(1.05) translateY(-2px);
+  box-shadow: 
+    0 15px 45px 0 rgba(0, 0, 0, 0.5),
+    inset 0 0 20px rgba(255, 255, 255, 0.2);
+}
+
+@keyframes liquid-move {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.pull-to-refresh {
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: -60px;
+  transition: margin-top 0.3s ease;
+}
+
+.pull-to-refresh.active {
+  margin-top: 0;
+}
+
+/* iOS-like bounce scroll */
+.ios-scroll {
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.1) transparent;
+}
+
